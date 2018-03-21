@@ -1,14 +1,23 @@
 ## Formatting
 
 * Use soft tabs (4 spaces) for indentation
+* Add line break at EOF
 * Prefer dashes over camelCasing in class names.
     * Underscores are okay if you are using BEM (BEM below).
 * Do not use ID selectors
 * When using multiple selectors in a rule declaration, give each selector its own line.
-* Put a space before the opening brace { in rule declarations
-* In properties, put a space after, but not before, the : character.
-* Put closing braces } of rule declarations on a new line
+* Put a space before the opening brace `{` in rule declarations, add line break after
+* In properties, put a space after, but not before, the `:` character.
+* Put closing braces `}` of rule declarations on a new line
 * Put blank lines between rule declarations
+* Put a space around combinators `+`, `>`, `~`
+* Avoid empty rulesets
+* Always use semicolon on properties end
+* Use lowercase color values
+* User shorthand values for hexadecimal colors if possible
+* Use single quotes for strings
+* Only place one property per line
+* Don't use units for zero-value dimensions (except where 0 has a meaning, e.g. `0deg`)
 
 **Bad**
 
@@ -37,6 +46,40 @@
 .per-line {
     // ...
 }
+```
+
+## Encoding
+
+The charset has to be set in every (compiled) stylesheet file and has to be the first rule in the document.
+
+```css
+@charset "utf-8";
+```
+
+## Quotes
+
+Strings are always set in single-quotes (`'`).
+
+Sass handles string in quotes as same as without.
+
+```scss
+// Nope
+$direction: left;
+
+// Yep
+$direction: 'left';
+```
+
+## CSS values
+
+Some CSS values like `initial` or `sans-serif` must not be set in quotes. The declaration `font-family: 'sans-serif';` would fail without any error response.
+
+```scss
+// Nope
+$font-type: 'sans-serif';
+
+// Yep
+$font-type: sans-serif;
 ```
 
 ## Comments
